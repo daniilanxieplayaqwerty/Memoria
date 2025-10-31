@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewige Erinnerung - Exklusive Grabmalkunst</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent-gold: #d4af37;
+            --accent-rose: #b76e79;
+            --soft-white: #f8f7f5;
+            --text-light: #e8e6e3;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            padding: 30px 50px;
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(26, 26, 26, 0.98);
+            padding: 20px 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 40px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect fill="%23424242" width="1920" height="1080"/><circle cx="960" cy="540" r="300" fill="%23363636" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--soft-white);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .info-section {
+            padding: 100px 50px;
+            background: var(--secondary-dark);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .info-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .info-intro {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .info-intro h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--soft-white);
+        }
+
+        .info-intro p {
+            font-size: 18px;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .services-overview {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .service-block {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-gold);
+            transition: all 0.3s ease;
+            width: calc(50% - 20px);
+            min-width: 400px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-block:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .floating-contacts {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088cc, #005580);
+        }
+
+        .floating-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(212, 175, 55, 0.5);
+            }
+        }
+
+        .service-block h3 {
+            font-size: 26px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .service-block ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-block li {
+            padding: 10px 0 10px 25px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.85;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .service-block li:last-child {
+            border-bottom: none;
+        }
+
+        .service-block li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-rose);
+            font-weight: bold;
+        }
+
+        .process-steps {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 60px 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .process-steps h3 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent-gold);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--secondary-dark);
+            border-radius: 8px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .step-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .step-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+
+        .step-item p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .services-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .service-block {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .floating-contacts {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+            }
+
+            .floating-btn svg {
+                width: 24px;
+                height: 24px;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-intro h2 {
+                font-size: 36px;
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 12px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gold);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--primary-dark);
+        }
+
+        .gallery-section {
+            padding: 120px 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: var(--soft-white);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--accent-rose);
+            margin-bottom: 80px;
+            font-weight: 300;
+        }
+
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 30px;
+        }
+
+        .grid-item {
+            break-inside: avoid;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 8px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .grid-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 40px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .grid-item:hover .grid-overlay {
+            transform: translateY(0);
+        }
+
+        .overlay-title {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+        }
+
+        .overlay-desc {
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .services-luxury {
+            background: var(--secondary-dark);
+            padding: 120px 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), transparent);
+            transition: width 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 280px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        .about-luxury {
+            padding: 120px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-luxury h2 {
+            font-size: 52px;
+            margin-bottom: 40px;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 2;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 1px;
+            background: var(--accent-gold);
+            margin: 60px auto;
+        }
+
+        .contact-luxury {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, var(--secondary-dark), var(--primary-dark));
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 40px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 20px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-light);
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .submit-luxury {
+            width: 100%;
+            padding: 25px;
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 20px;
+        }
+
+        .submit-luxury:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .message {
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 4px;
+            text-align: center;
+            letter-spacing: 1px;
+            display: none;
+        }
+
+        .success { 
+            background: rgba(76, 175, 80, 0.2); 
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+        
+        .error { 
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.4);
+        }
+
+        footer {
+            padding: 60px 50px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            background: var(--primary-dark);
+        }
+
+        footer p {
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid { column-count: 2; }
+            .hero h1 { font-size: 52px; }
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid { column-count: 1; }
+            header { padding: 20px; }
+            nav a { margin-left: 20px; font-size: 11px; }
+            .hero h1 { font-size: 42px; }
+            .section-title { font-size: 38px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="header-content">
+            <div class="logo">MEMORIA</div>
+            <nav>
+                <a href="#info">Info</a>
+                <a href="#gallery">Galerie</a>
+                <a href="#services">Leistungen</a>
+                <a href="#about">Philosophie</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ewige Erinnerung</h1>
+            <p class="hero-subtitle">Handgefertigte Grabmalkunst</p>
+            <a href="#contact" class="cta-button">Beratungstermin</a>
+        </div>
+    </section>
+
+    <section id="info" class="info-section">
+        <div class="info-container">
+            <div class="info-intro">
+                <h2>Unsere Dienstleistungen</h2>
+                <p>Wir begleiten Sie mit Würde und Professionalität durch alle Schritte. Von der ersten Beratung bis zur vollständigen Organisation – wir sind 24/7 für Sie da.</p>
+            </div>
+    
+            <div class="services-overview">
+                <div class="service-block">
+                    <h3>Organisation der Bestattung</h3>
+                    <ul>
+                        <li>24/7 Beratung und Planung nach Familientraditionen</li>
+                        <li>Auswahl von Trauerhalle oder Kirche</li>
+                        <li>Koordination des Trauerzuges</li>
+                        <li>Sargträger-Team und Aufbahrung</li>
+                        <li>Vollständige Dokumentenverwaltung</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Kremation</h3>
+                    <ul>
+                        <li>Terminvereinbarung im Krematorium</li>
+                        <li>Transport zum und vom Krematorium</li>
+                        <li>Urnenauswahl und Beisetzungsorganisation</li>
+                        <li>Kolumbarium-Reservierung möglich</li>
+                        <li>Alle erforderlichen Dokumente und Genehmigungen</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Transport & Leichenwagen</h3>
+                    <ul>
+                        <li>Leichenwagen für Zeremonie und Transfer</li>
+                        <li>Überregionale und internationale Überführung</li>
+                        <li>Repatriierung ("Sarg 200")</li>
+                        <li>Begleitservice und Dokumentenabwicklung</li>
+                        <li>Diskrete und würdevolle Durchführung</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Bestattungsprodukte</h3>
+                    <ul>
+                        <li>Särge, Urnen, Kreuze und Namenstafeln</li>
+                        <li>Kränze und Blumenarrangements (frisch/künstlich)</li>
+                        <li>Trauerschleifen mit persönlicher Beschriftung</li>
+                        <li>Textilien, Kerzen und Kondolenzbücher</li>
+                        <li>Portraitfotografie und Bilderrahmen</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Beisetzung</h3>
+                    <ul>
+                        <li>Grabreservierung und Friedhofsverwaltung</li>
+                        <li>Erdarbeiten und Grabaushub</li>
+                        <li>Installation von Einfassungen und Kreuzen</li>
+                        <li>Vorbereitung und Reinigung der Grabstätte</li>
+                        <li>Koordination mit Friedhofspersonal</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Trauerfeier & Leichenschmaus</h3>
+                    <ul>
+                        <li>Auswahl von Saal oder Restaurant</li>
+                        <li>Menüplanung und Tischreservierung</li>
+                        <li>Transfer für Trauergäste organisieren</li>
+                        <li>Sitzordnung und Service-Koordination</li>
+                        <li>Dekoration und musikalische Begleitung</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Dokumente & Rechtliches</h3>
+                    <ul>
+                        <li>Beratung zu allen erforderlichen Unterlagen</li>
+                        <li>Beschaffung der Sterbeurkunde</li>
+                        <li>Standesamt-Formalitäten und Genehmigungen</li>
+                        <li>Unterstützung bei Versicherungen</li>
+                        <li>Hilfe bei Beihilfen und Zuschüssen</li>
+                    </ul>
+                </div>
+    
+                <div class="service-block">
+                    <h3>Zusätzliche Services</h3>
+                    <ul>
+                        <li>Grabpflege (einmalig oder Abo)</li>
+                        <li>Saisonale Reinigung und Bepflanzung</li>
+                        <li>Foto- und Videoaufnahmen auf Wunsch</li>
+                        <li>Online-Übertragung der Zeremonie</li>
+                        <li>Grabmal-Design, Fertigung und Montage</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="process-steps">
+                <h3>Wie wir arbeiten – Schritt für Schritt</h3>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>Anruf 24/7</h4>
+                        <p>Sofortige Beratung am Telefon, wir sind immer für Sie erreichbar</p>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>Beratungsgespräch</h4>
+                        <p>Persönliches Treffen – Zeremonie, Transport und Produktauswahl</p>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>Kostenvoranschlag</h4>
+                        <p>Transparente Preisübersicht und Abstimmung aller Details</p>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>Dokumentation</h4>
+                        <p>Komplette Abwicklung aller Formalitäten und Genehmigungen</p>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <h4>Zeremonie</h4>
+                        <p>Durchführung der Trauerfeier, Kremation oder Beisetzung</p>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">6</div>
+                        <h4>Nachbetreuung</h4>
+                        <p>Leichenschmaus, Grabpflege und langfristige Unterstützung</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Unsere Meisterwerke</h2>
+        <p class="section-subtitle">Zeitlose Eleganz in Stein gemeißelt</p>
+        
+        <div class="masonry-grid">
+            <div class="grid-item">
+                <img src="assets/images/klassiche.png" alt="Klassisches Grabmal">
+                <div class="grid-overlay">
+                    <h3 class="overlay-title">Klassische Eleganz</h3>
+                    <p class="overlay-desc">Zeitloses Design aus schwarzem Granit</p>
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <img src="assets/images/him.png" alt="Engel Skulptur">
+                <div class="grid-overlay">
+                    <h3 class="overlay-title">Himmlische Ruhe</h3>
+                    <p class="overlay-desc">Handgemeißelte Engelsfigur</p>
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <img src="assets/images/ox.png" alt="Orthodoxes Kreuz">
+                <div class="grid-overlay">
+                    <h3 class="overlay-title">Orthodoxe Tradition</h3>
+                    <p class="overlay-desc">Mit kunstvoller Verzierung</p>
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <img src="assets/images/modern.png" alt="Modernes Design">
+                <div class="grid-overlay">
+                    <h3 class="overlay-title">Moderne Linien</h3>
+                    <p class="overlay-desc">Minimalistisches Konzept</p>
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <img src="assets/images/prid.png" alt="Taube Symbol">
+                <div class="grid-overlay">
+                    <h3 class="overlay-title">Friedenssymbol</h3>
+                    <p class="overlay-desc">Mit Taube in Marmor</p>
+                </div>
+            </div>
+            
+            <div class="grid-item">
+                <img src="assets/images/liebe.png" alt="Herz Motiv">
+                <div class="grid-overlay">
+                    <h3 class="overlay-title">Ewige Liebe</h3>
+                    <p class="overlay-desc">Herzornament in Rosa-Granit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-luxury">
+        <h2 class="section-title">Unsere Kunstfertigkeit</h2>
+        <p class="section-subtitle">Perfektion in jedem Detail</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/images/grabmale.png" alt="Einzelgrabmale">
+                </div>
+                <h3>Einzelgrabmale</h3>
+                <p>Individuell gestaltete Grabsteine aus edelstem Naturstein. Jedes Stück ein Unikat, geschaffen mit höchster Handwerkskunst und Hingabe.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/images/famil.png" alt="Familiengrabstätten">
+                </div>
+                <h3>Familiengrabstätten</h3>
+                <p>Monumentale Anlagen für Generationen. Würdevolle Ensembles, die Ihre Familiengeschichte in Stein verewigen.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/images/rest.png" alt="Restaurierung">
+                </div>
+                <h3>Restaurierung</h3>
+                <p>Behutsame Wiederherstellung historischer Grabmale. Mit Respekt für das Original und moderner Konservierungstechnik.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/images/kunst.png" alt="Künstlerische Gestaltung">
+                </div>
+                <h3>Künstlerische Gestaltung</h3>
+                <p>Von klassischen Reliefs bis zu zeitgenössischer Skulptur. Unsere Steinbildhauer verwirklichen Ihre persönliche Vision.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/images/edels.png" alt="Edelsteinverarbeitung">
+                </div>
+                <h3>Edelsteinverarbeitung</h3>
+                <p>Exklusive Einlegearbeiten mit Halbedelsteinen. Für besondere Akzente und individuelle Symbolik.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="assets/images/kalif.png" alt="Kalligrafie">
+                </div>
+                <h3>Kalligrafie & Gravur</h3>
+                <p>Meisterhafte Schriftkunst von Hand. Jede Inschrift wird mit größter Sorgfalt und Präzision ausgeführt.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-luxury">
+        <h2>Unsere Philosophie</h2>
+        <div class="divider"></div>
+        <p class="about-text">
+            Seit über drei Generationen widmen wir uns der Kunst der Steinbildhauerei. In unserer Manufaktur entstehen Grabmale, die weit mehr sind als nur Gedenksteine – sie sind Zeugnisse gelebten Lebens, in Stein gemeißelte Erinnerungen für die Ewigkeit.
+        </p>
+        <p class="about-text">
+            Wir arbeiten ausschließlich mit erlesensten Natursteinen aus den renommiertesten Steinbrüchen Europas. Jedes Material wird sorgfältig ausgewählt, jede Form mit Bedacht gestaltet. Unser Anspruch ist es, Werke zu schaffen, die Generationen überdauern und dabei ihre Würde und Schönheit bewahren.
+        </p>
+        <p class="about-text">
+            In persönlichen Gesprächen entwickeln wir gemeinsam mit Ihnen ein Konzept, das die Persönlichkeit des Verstorbenen widerspiegelt. Denn wahre Meisterschaft zeigt sich nicht in Perfektion, sondern in der Fähigkeit, Emotionen in Stein zu übertragen.
+        </p>
+    </section>
+
+    <section id="contact" class="contact-luxury">
+        <div class="contact-container">
+            <h2 class="section-title">Persönliche Beratung</h2>
+            <p class="section-subtitle">Wir nehmen uns Zeit für Sie</p>
+            
+            <form id="luxuryForm">
+                <div class="form-group">
+                    <label for="name">Ihr Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">Stadt</label>
+                    <input type="text" id="city" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefonnummer</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <button type="submit" class="submit-luxury">Beratungstermin anfragen</button>
+            </form>
+            
+            <div id="successMsg" class="message success">
+                Vielen Dank für Ihr Vertrauen. Wir melden uns zeitnah bei Ihnen.
+            </div>
+            <div id="errorMsg" class="message error">
+                Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 MEMORIA · Manufaktur für Grabmalkunst · Alle Rechte vorbehalten</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        let clientCounter = 1;
+        
+        document.getElementById('luxuryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const city = document.getElementById('city').value;
+            const phone = document.getElementById('phone').value;
+            
+            const btn = document.querySelector('.submit-luxury');
+            const successMsg = document.getElementById('successMsg');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            btn.disabled = true;
+            btn.textContent = 'Wird gesendet...';
+            
+            const message = `Клиент #${clientCounter}\nФИО: ${name}\nГород: ${city}\nНомер телефона: ${phone}`;
+            
+            const BOT_TOKEN = '8399171194:AAEbzgHcDAkFjUaBVns8ttiNFoeaWMShtXk';
+            const CHAT_ID = '-1002696262757';
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message
+                    })
+                });
+                
+                if (response.ok) {
+                    successMsg.style.display = 'block';
+                    errorMsg.style.display = 'none';
+                    e.target.reset();
+                    clientCounter++;
+                    setTimeout(() => successMsg.style.display = 'none', 5000);
+                } else {
+                    throw new Error('Send failed');
+                }
+            } catch (error) {
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Beratungstermin anfragen';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
